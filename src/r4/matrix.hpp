@@ -494,8 +494,9 @@ public:
 
 	/**
 	 * @brief Set current matrix to frustum matrix.
-	 * The frustum matrix is same as defined by OpenGL, see glFrustum() function.
-	 * Parameters are identical to glFrustum() function from OpenGL.
+	 * The frustum maps the near and far clipping planes to NDC z = 0 and NDC z = 1,
+	 * respectively. The left, right, bottom and top clipping planes map to NDC x = -1,
+	 * NDC x = 1, NDC y = -1 and NDC y = 1, respectively.
 	 * Defined only for 4x4 matrices.
 	 * @param left - left vertical clipping plane.
 	 * @param right - right vertical clipping plane.
@@ -537,8 +538,8 @@ public:
 
 		f[2][0] = 0;
 		f[2][1] = 0;
-		f[2][2] = -(far_val + near_val) / d;
-		f[2][3] = -2 * far_val * near_val / d;
+		f[2][2] = far_val / (near_val - far_val);
+		f[2][3] = near_val * far_val / (near_val - far_val);
 
 		f[3][0] = 0;
 		f[3][1] = 0;
@@ -551,9 +552,9 @@ public:
 	/**
 	 * @brief Multiply current matrix by frustum matrix.
 	 * Multiplies this matrix M by frustum matrix F from the right (M = M * F).
-	 * The frustum matrix is same as defined by OpenGL, see glFrustum() function.
-	 * Parameters are identical to glFrustum() function from OpenGL.
-	 * Defined only for 4x4 matrices.
+	 * The frustum maps the near and far clipping planes to NDC z = 0 and NDC z = 1,
+	 * respectively. The left, right, bottom and top clipping planes map to NDC x = -1,
+	 * NDC x = 1, NDC y = -1 and NDC y = 1, respectively.
 	 * @param left - left vertical clipping plane.
 	 * @param right - right vertical clipping plane.
 	 * @param bottom - bottom horizontal clipping plane.
