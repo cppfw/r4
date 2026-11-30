@@ -494,13 +494,25 @@ public:
 
 	/**
 	 * @brief Set current matrix to frustum matrix.
-	 * The frustum matrix is same as defined by OpenGL, see glFrustum() function.
-	 * Parameters are identical to glFrustum() function from OpenGL.
+	 * The frustum maps the near and far clipping planes to NDC (normalized device
+	 * coordinates) z = 0 and NDC z = 1, respectively. The frustum is a pyramid
+	 * whose apex (the focus point) is at the origin (0, 0, 0) and which extends
+	 * towards negative z values:
+	 * - the near clipping plane (at z = -near_val) is the cross-section of the
+	 *   pyramid at near distance and is bounded by 'left', 'right', 'bottom' and
+	 *   'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0, 'right' to
+	 *   NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
+	 * - the far clipping plane (at z = -far_val) is the cross-section of the
+	 *   pyramid scaled by far_val / near_val and maps to NDC z = 1;
+	 * Note that 'left', 'right', 'top' and 'bottom' bound the near clipping
+	 * plane only; at the far plane the corresponding cross-section is larger by
+	 * the factor far_val / near_val, and it is that scaled cross-section which
+	 * maps to NDC x = 0..1, y = 0..1 at NDC z = 1.
 	 * Defined only for 4x4 matrices.
-	 * @param left - left vertical clipping plane.
-	 * @param right - right vertical clipping plane.
-	 * @param bottom - bottom horizontal clipping plane.
-	 * @param top - top horizontal clipping plane.
+	 * @param left - left vertical clipping plane of the near clipping plane.
+	 * @param right - right vertical clipping plane of the near clipping plane.
+	 * @param bottom - bottom horizontal clipping plane of the near clipping plane.
+	 * @param top - top horizontal clipping plane of the near clipping plane.
 	 * @param near_val - distance to near clipping plane. Must be positive.
 	 * @param far_val - distance to the far clipping plane. Must be positive.
 	 * @return reference to this matrix instance.
@@ -518,27 +530,27 @@ public:
 		component_type w = right - left;
 		utki::assert(w != 0, SL);
 
-		component_type h = top - bottom;
-		utki::assert(h != 0, SL);
+		component_type bottom_top = bottom - top;
+		utki::assert(bottom_top != 0, SL);
 
 		component_type d = far_val - near_val;
 		utki::assert(d != 0, SL);
 
 		matrix& f = *this;
-		f[0][0] = 2 * near_val / w;
+		f[0][0] = near_val / w;
 		f[0][1] = 0;
-		f[0][2] = (right + left) / w;
+		f[0][2] = left / w;
 		f[0][3] = 0;
 
 		f[1][0] = 0;
-		f[1][1] = 2 * near_val / h;
-		f[1][2] = (top + bottom) / h;
+		f[1][1] = near_val / bottom_top;
+		f[1][2] = top / bottom_top;
 		f[1][3] = 0;
 
 		f[2][0] = 0;
 		f[2][1] = 0;
-		f[2][2] = -(far_val + near_val) / d;
-		f[2][3] = -2 * far_val * near_val / d;
+		f[2][2] = far_val / (near_val - far_val);
+		f[2][3] = near_val * far_val / (near_val - far_val);
 
 		f[3][0] = 0;
 		f[3][1] = 0;
@@ -551,13 +563,24 @@ public:
 	/**
 	 * @brief Multiply current matrix by frustum matrix.
 	 * Multiplies this matrix M by frustum matrix F from the right (M = M * F).
-	 * The frustum matrix is same as defined by OpenGL, see glFrustum() function.
-	 * Parameters are identical to glFrustum() function from OpenGL.
-	 * Defined only for 4x4 matrices.
-	 * @param left - left vertical clipping plane.
-	 * @param right - right vertical clipping plane.
-	 * @param bottom - bottom horizontal clipping plane.
-	 * @param top - top horizontal clipping plane.
+	 * The frustum maps the near and far clipping planes to NDC (normalized device
+	 * coordinates) z = 0 and NDC z = 1, respectively. The frustum is a pyramid
+	 * whose apex (the focus point) is at the origin (0, 0, 0) and which extends
+	 * towards negative z values:
+	 * - the near clipping plane (at z = -near) is the cross-section of the
+	 *   pyramid at near distance and is bounded by 'left', 'right', 'bottom' and
+	 *   'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0, 'right' to
+	 *   NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
+	 * - the far clipping plane (at z = -far) is the cross-section of the
+	 *   pyramid scaled by far / near and maps to NDC z = 1;
+	 * Note that 'left', 'right', 'top' and 'bottom' bound the near clipping
+	 * plane only; at the far plane the corresponding cross-section is larger by
+	 * the factor far / near, and it is that scaled cross-section which maps to
+	 * NDC x = 0..1, y = 0..1 at NDC z = 1.
+	 * @param left - left vertical clipping plane of the near clipping plane.
+	 * @param right - right vertical clipping plane of the near clipping plane.
+	 * @param bottom - bottom horizontal clipping plane of the near clipping plane.
+	 * @param top - top horizontal clipping plane of the near clipping plane.
 	 * @param near - distance to near clipping plane. Must be positive.
 	 * @param far - distance to the far clipping plane. Must be positive.
 	 * @return reference to this matrix instance.
