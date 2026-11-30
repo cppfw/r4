@@ -494,14 +494,26 @@ public:
 
 	/**
 	 * @brief Set current matrix to frustum matrix.
-	 * The frustum maps the near and far clipping planes to NDC z = 0 and NDC z = 1,
-	 * respectively. The left, right, top and bottom clipping planes map to NDC x = 0,
-	 * NDC x = 1, NDC y = 0 and NDC y = 1, respectively.
+	 * The frustum maps the near and far clipping planes to NDC (normalized device
+	 * coordinates) z = 0 and NDC z = 1, respectively. The mapping assumes the
+	 * framework view-space convention (y down, z away from the viewer):
+	 * - the near clipping plane (at z = -near_val) is the cross-section of the
+	 *   pyramidal frustum at near distance and is bounded by 'left', 'right',
+	 *   'bottom' and 'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0,
+	 *   'right' to NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
+	 * - the far clipping plane (at z = -far_val) is the cross-section of the
+	 *   pyramid scaled by far_val / near_val and maps to NDC z = 1;
+	 * - the focus point (the apex of the pyramid) is at the origin (0, 0, 0),
+	 *   i.e. the eye is at the origin and looks down the z axis.
+	 * Note that 'left', 'right', 'top' and 'bottom' bound the near clipping
+	 * plane only; at the far plane the corresponding cross-section is larger by
+	 * the factor far_val / near_val, and it is that scaled cross-section which
+	 * maps to NDC x = 0..1, y = 0..1 at NDC z = 1.
 	 * Defined only for 4x4 matrices.
-	 * @param left - left vertical clipping plane.
-	 * @param right - right vertical clipping plane.
-	 * @param bottom - bottom horizontal clipping plane.
-	 * @param top - top horizontal clipping plane.
+	 * @param left - left vertical clipping plane of the near clipping plane.
+	 * @param right - right vertical clipping plane of the near clipping plane.
+	 * @param bottom - bottom horizontal clipping plane of the near clipping plane.
+	 * @param top - top horizontal clipping plane of the near clipping plane.
 	 * @param near_val - distance to near clipping plane. Must be positive.
 	 * @param far_val - distance to the far clipping plane. Must be positive.
 	 * @return reference to this matrix instance.
@@ -552,13 +564,25 @@ public:
 	/**
 	 * @brief Multiply current matrix by frustum matrix.
 	 * Multiplies this matrix M by frustum matrix F from the right (M = M * F).
-	 * The frustum maps the near and far clipping planes to NDC z = 0 and NDC z = 1,
-	 * respectively. The left, right, top and bottom clipping planes map to NDC x = 0,
-	 * NDC x = 1, NDC y = 0 and NDC y = 1, respectively.
-	 * @param left - left vertical clipping plane.
-	 * @param right - right vertical clipping plane.
-	 * @param bottom - bottom horizontal clipping plane.
-	 * @param top - top horizontal clipping plane.
+	 * The frustum maps the near and far clipping planes to NDC (normalized device
+	 * coordinates) z = 0 and NDC z = 1, respectively. The mapping assumes the
+	 * framework view-space convention (y down, z away from the viewer):
+	 * - the near clipping plane (at z = -near) is the cross-section of the
+	 *   pyramidal frustum at near distance and is bounded by 'left', 'right',
+	 *   'bottom' and 'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0,
+	 *   'right' to NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
+	 * - the far clipping plane (at z = -far) is the cross-section of the
+	 *   pyramid scaled by far / near and maps to NDC z = 1;
+	 * - the focus point (the apex of the pyramid) is at the origin (0, 0, 0),
+	 *   i.e. the eye is at the origin and looks down the z axis.
+	 * Note that 'left', 'right', 'top' and 'bottom' bound the near clipping
+	 * plane only; at the far plane the corresponding cross-section is larger by
+	 * the factor far / near, and it is that scaled cross-section which maps to
+	 * NDC x = 0..1, y = 0..1 at NDC z = 1.
+	 * @param left - left vertical clipping plane of the near clipping plane.
+	 * @param right - right vertical clipping plane of the near clipping plane.
+	 * @param bottom - bottom horizontal clipping plane of the near clipping plane.
+	 * @param top - top horizontal clipping plane of the near clipping plane.
 	 * @param near - distance to near clipping plane. Must be positive.
 	 * @param far - distance to the far clipping plane. Must be positive.
 	 * @return reference to this matrix instance.
