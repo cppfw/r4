@@ -495,8 +495,8 @@ public:
 	/**
 	 * @brief Set current matrix to frustum matrix.
 	 * The frustum maps the near and far clipping planes to NDC z = 0 and NDC z = 1,
-	 * respectively. The left, right, bottom and top clipping planes map to NDC x = -1,
-	 * NDC x = 1, NDC y = -1 and NDC y = 1, respectively.
+	 * respectively. The left, right, top and bottom clipping planes map to NDC x = 0,
+	 * NDC x = 1, NDC y = 0 and NDC y = 1, respectively.
 	 * Defined only for 4x4 matrices.
 	 * @param left - left vertical clipping plane.
 	 * @param right - right vertical clipping plane.
@@ -519,21 +519,21 @@ public:
 		component_type w = right - left;
 		utki::assert(w != 0, SL);
 
-		component_type h = top - bottom;
-		utki::assert(h != 0, SL);
+		component_type bottom_top = bottom - top;
+		utki::assert(bottom_top != 0, SL);
 
 		component_type d = far_val - near_val;
 		utki::assert(d != 0, SL);
 
 		matrix& f = *this;
-		f[0][0] = 2 * near_val / w;
+		f[0][0] = near_val / w;
 		f[0][1] = 0;
-		f[0][2] = (right + left) / w;
+		f[0][2] = left / w;
 		f[0][3] = 0;
 
 		f[1][0] = 0;
-		f[1][1] = 2 * near_val / h;
-		f[1][2] = (top + bottom) / h;
+		f[1][1] = near_val / bottom_top;
+		f[1][2] = top / bottom_top;
 		f[1][3] = 0;
 
 		f[2][0] = 0;
@@ -553,8 +553,8 @@ public:
 	 * @brief Multiply current matrix by frustum matrix.
 	 * Multiplies this matrix M by frustum matrix F from the right (M = M * F).
 	 * The frustum maps the near and far clipping planes to NDC z = 0 and NDC z = 1,
-	 * respectively. The left, right, bottom and top clipping planes map to NDC x = -1,
-	 * NDC x = 1, NDC y = -1 and NDC y = 1, respectively.
+	 * respectively. The left, right, top and bottom clipping planes map to NDC x = 0,
+	 * NDC x = 1, NDC y = 0 and NDC y = 1, respectively.
 	 * @param left - left vertical clipping plane.
 	 * @param right - right vertical clipping plane.
 	 * @param bottom - bottom horizontal clipping plane.

@@ -339,9 +339,9 @@ const tst::set set("matrix4", [](tst::suite& suite) {
 		m.set_frustum(-2, 2, -1.5, 1.5, 2, 100);
 
 		auto expected =
-			"|1000 0 0 0"
+			"|500 0 -500 0"
 			"\n"
-			"|0 1333 0 0"
+			"|0 -666 -500 0"
 			"\n"
 			"|0 0 -1020 -2040"
 			"\n"
@@ -361,9 +361,9 @@ const tst::set set("matrix4", [](tst::suite& suite) {
 		m.frustum(-2, 2, -1.5, 1.5, 2, 100);
 
 		auto expected =
-			"|1000 0 0 0"
+			"|500 0 -500 0"
 			"\n"
-			"|0 1333 0 0"
+			"|0 -666 -500 0"
 			"\n"
 			"|0 0 -1020 -2040"
 			"\n"
