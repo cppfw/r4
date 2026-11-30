@@ -495,16 +495,15 @@ public:
 	/**
 	 * @brief Set current matrix to frustum matrix.
 	 * The frustum maps the near and far clipping planes to NDC (normalized device
-	 * coordinates) z = 0 and NDC z = 1, respectively. The mapping assumes the
-	 * framework view-space convention (y down, z away from the viewer):
+	 * coordinates) z = 0 and NDC z = 1, respectively. The frustum is a pyramid
+	 * whose apex (the focus point) is at the origin (0, 0, 0) and which extends
+	 * towards negative z values:
 	 * - the near clipping plane (at z = -near_val) is the cross-section of the
-	 *   pyramidal frustum at near distance and is bounded by 'left', 'right',
-	 *   'bottom' and 'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0,
-	 *   'right' to NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
+	 *   pyramid at near distance and is bounded by 'left', 'right', 'bottom' and
+	 *   'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0, 'right' to
+	 *   NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
 	 * - the far clipping plane (at z = -far_val) is the cross-section of the
 	 *   pyramid scaled by far_val / near_val and maps to NDC z = 1;
-	 * - the focus point (the apex of the pyramid) is at the origin (0, 0, 0),
-	 *   i.e. the eye is at the origin and looks down the z axis.
 	 * Note that 'left', 'right', 'top' and 'bottom' bound the near clipping
 	 * plane only; at the far plane the corresponding cross-section is larger by
 	 * the factor far_val / near_val, and it is that scaled cross-section which
@@ -565,16 +564,15 @@ public:
 	 * @brief Multiply current matrix by frustum matrix.
 	 * Multiplies this matrix M by frustum matrix F from the right (M = M * F).
 	 * The frustum maps the near and far clipping planes to NDC (normalized device
-	 * coordinates) z = 0 and NDC z = 1, respectively. The mapping assumes the
-	 * framework view-space convention (y down, z away from the viewer):
+	 * coordinates) z = 0 and NDC z = 1, respectively. The frustum is a pyramid
+	 * whose apex (the focus point) is at the origin (0, 0, 0) and which extends
+	 * towards negative z values:
 	 * - the near clipping plane (at z = -near) is the cross-section of the
-	 *   pyramidal frustum at near distance and is bounded by 'left', 'right',
-	 *   'bottom' and 'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0,
-	 *   'right' to NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
+	 *   pyramid at near distance and is bounded by 'left', 'right', 'bottom' and
+	 *   'top'; it maps to NDC z = 0, with 'left' mapping to NDC x = 0, 'right' to
+	 *   NDC x = 1, 'top' to NDC y = 0 and 'bottom' to NDC y = 1;
 	 * - the far clipping plane (at z = -far) is the cross-section of the
 	 *   pyramid scaled by far / near and maps to NDC z = 1;
-	 * - the focus point (the apex of the pyramid) is at the origin (0, 0, 0),
-	 *   i.e. the eye is at the origin and looks down the z axis.
 	 * Note that 'left', 'right', 'top' and 'bottom' bound the near clipping
 	 * plane only; at the far plane the corresponding cross-section is larger by
 	 * the factor far / near, and it is that scaled cross-section which maps to
